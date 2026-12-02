@@ -16,23 +16,30 @@ AWS Deadline Cloud is the first integration to test. GridMarkets is the first pa
 
 ## Development
 
-Use Node.js 24 and pnpm 10.34.5.
+Use Node.js 24 and pnpm 10.34.5. Local development uses a Cloudflare Worker and a persistent local D1 database. It requires no Cloudflare or AWS account.
 
 ```sh
 pnpm install --frozen-lockfile
+cp -n apps/web/.dev.vars.example apps/web/.dev.vars
+# Set BETTER_AUTH_SECRET in apps/web/.dev.vars to a random secret
+# of at least 32 characters. Generate one with openssl rand -hex 32.
+pnpm db:migrate
 pnpm dev
 ```
 
-Open [the web shell](http://localhost:3001/) or request [the health route](http://localhost:3001/api/health). The health route checks that the web process can serve requests.
+Open [the web shell](http://localhost:3001/) on the same origin configured in `.dev.vars`. [Health](http://localhost:3001/api/health) checks that the Worker can serve requests. [Readiness](http://localhost:3001/api/ready) checks that the D1 binding can query the migrated schema.
+
+From a second terminal, run the HTTP smoke test against the running local Worker. It creates two test accounts and a render draft in local D1.
 
 ```sh
+pnpm test:smoke
 pnpm lint
 pnpm format:check
 pnpm typecheck
 pnpm build
 ```
 
-The pnpm workspace starts with `apps/web`. TanStack Start serves the shell and HTTP routes from the same app. Consider Hono if an external API later needs its own runtime or release cycle. TypeScript 7 checks types, Vite builds the app, Tailwind CSS 4 handles styles, and Oxlint and Oxfmt handle lint and formatting.
+The pnpm workspace starts with `apps/web`. TanStack Start serves the shell and HTTP routes from the same Worker. Better Auth uses the native D1 binding for accounts, sessions, and rate limits. D1 also stores owner-scoped render metadata, so the pilot needs no separate database service. The [Worker API guide](docs/worker-api.md) shows how to sign up, check a scene manifest, and save a draft.
 
 ### Scaffold generator
 

@@ -8,7 +8,9 @@
     "typecheck": "pnpm --filter @bisel/web typecheck",
     "lint": "oxlint",
     "format": "oxfmt --write",
-    "format:check": "oxfmt --check"
+    "format:check": "oxfmt --check",
+    "db:migrate": "pnpm --filter @bisel/web db:migrate",
+    "test:smoke": "node --test apps/web/test/worker-smoke.mjs"
   },
   "devDependencies": {
     "oxfmt": "^0.81.0",
