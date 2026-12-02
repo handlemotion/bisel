@@ -1,0 +1,21 @@
+{
+  "name": "bisel",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "pnpm --filter @bisel/web dev",
+    "build": "pnpm --filter @bisel/web build",
+    "typecheck": "pnpm --filter @bisel/web typecheck",
+    "lint": "oxlint",
+    "format": "oxfmt --write",
+    "format:check": "oxfmt --check"
+  },
+  "devDependencies": {
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.93.0"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@10.34.5"
+}

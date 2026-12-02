@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.tanstack/
+.output/
+*.tsbuildinfo
+
+.env
+.env.*
+!.env.example
+
+.DS_Store
+*.log
