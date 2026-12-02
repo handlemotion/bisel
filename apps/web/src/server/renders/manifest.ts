@@ -11,19 +11,23 @@ const packagePath = z
     "Use a relative, slash-separated package path.",
   );
 
+const packagePaths = z.array(z.unknown()).max(2000).pipe(z.array(packagePath));
+
+export const manifestSchema = z.strictObject({
+  scenePath: packagePath,
+  mayaVersion: z.string().trim().min(1).max(32),
+  mtoaVersion: z.string().trim().min(1).max(32),
+  renderDevice: z.enum(["cpu", "gpu"]),
+  requiredAssets: packagePaths,
+  packagedFiles: packagePaths,
+});
+
 export const renderInput = z
   .strictObject({
     name: z.string().trim().min(1).max(120),
     frameStart: z.int32(),
     frameEnd: z.int32(),
-    manifest: z.strictObject({
-      scenePath: packagePath,
-      mayaVersion: z.string().trim().min(1).max(32),
-      mtoaVersion: z.string().trim().min(1).max(32),
-      renderDevice: z.enum(["cpu", "gpu"]),
-      requiredAssets: z.array(packagePath).max(2000),
-      packagedFiles: z.array(packagePath).max(2000),
-    }),
+    manifest: manifestSchema,
   })
   .refine(({ frameStart, frameEnd }) => frameStart <= frameEnd, {
     path: ["frameEnd"],
@@ -31,10 +35,10 @@ export const renderInput = z
   });
 
 export type RenderInput = z.infer<typeof renderInput>;
-export type RenderManifest = RenderInput["manifest"];
+type RenderManifest = z.infer<typeof manifestSchema>;
 
 export function preflightManifest(manifest: RenderManifest) {
-  const issues: { field: string; message: string; path?: string }[] = [];
+  const issues: { field: keyof RenderManifest; message: string; path?: string }[] = [];
   if (!/\.m[ab]$/i.test(manifest.scenePath)) {
     issues.push({ field: "scenePath", message: "Choose a Maya .ma or .mb scene." });
   }

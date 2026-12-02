@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { getRenderRequest } from "../../../server/render-api";
+import { getRenderRequest } from "../../../server/renders/http";
 
 export const Route = createFileRoute("/api/renders/$renderId")({
   server: {
     handlers: {
-      GET: ({ request, params }) => getRenderRequest(request, params.renderId),
+      GET: ({ context, params }) => getRenderRequest(params.renderId, context.renders),
     },
   },
 });

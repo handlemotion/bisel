@@ -10,7 +10,7 @@
     "format": "oxfmt --write",
     "format:check": "oxfmt --check",
     "db:migrate": "pnpm --filter @bisel/web db:migrate",
-    "test:smoke": "node --test apps/web/test/worker-smoke.mjs"
+    "test:smoke": "pnpm --filter @bisel/web test:smoke"
   },
   "devDependencies": {
     "oxfmt": "^0.81.0",
