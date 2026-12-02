@@ -50,9 +50,11 @@ Use a new email for signup when repeating the example.
 
 Send the manifest as JSON up to 256 KiB. Frame ranges are inclusive. Package paths use case-sensitive relative paths with forward slashes.
 
+For retries, send an `Idempotency-Key` on `POST /api/renders`. Generate a fresh key for each new draft. The header accepts 1–128 letters, digits, periods, underscores, or hyphens. Repeating the same draft request with the same key returns the original draft and `Location`, even if the requests overlap. A changed request under the same key returns `409`. Each account has its own keys.
+
 ## Storage and deployment
 
-The first D1 migration creates the Better Auth tables. The second stores each render’s owner, name, frame range, immutable manifest, and creation time, with an index for each owner’s render list. The pilot has an individual account boundary. Shared studio access can be modeled when that workflow is introduced.
+The D1 migrations create the Better Auth tables and store each render’s owner, name, frame range, immutable manifest, and creation time. The owner index supports render history, and a unique key per account makes retries safe. The pilot has an individual account boundary. Shared studio access can be modeled when that workflow is introduced.
 
 The Wrangler database ID is a local placeholder. A hosted environment needs a provisioned D1 database with that binding, the same migrations applied remotely, an HTTPS `BETTER_AUTH_URL`, and a separate `BETTER_AUTH_SECRET` configured as a Worker secret. Email verification and password recovery still need an email sender before public signup.
 

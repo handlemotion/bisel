@@ -27,9 +27,9 @@ pnpm db:migrate
 pnpm dev
 ```
 
-Open [the web shell](http://localhost:3001/) on the same origin configured in `.dev.vars`. [Health](http://localhost:3001/api/health) checks that the Worker can serve requests. [Readiness](http://localhost:3001/api/ready) checks that the D1 binding can query the migrated schema.
+Open [the web shell](http://localhost:3001/) on the same origin configured in `.dev.vars`. [Health](http://localhost:3001/api/health) checks that the Worker can serve requests. [Readiness](http://localhost:3001/api/ready) also checks auth configuration and the D1 schema. If you change the dev port, update `BETTER_AUTH_URL` to match.
 
-From a second terminal, run the HTTP smoke test against the running local Worker. It creates two test accounts and a render draft in local D1.
+The HTTP smoke suite builds the Worker, starts it with Wrangler, and applies the migrations to disposable D1 databases. It can run without a dev server or local auth secrets.
 
 ```sh
 pnpm test:smoke
