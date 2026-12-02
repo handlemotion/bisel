@@ -11,6 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
+import { Route as ApiReadyRouteImport } from './routes/api/ready'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as ApiRendersIndexRouteImport } from './routes/api/renders/index'
+import { Route as ApiRendersRenderIdRouteImport } from './routes/api/renders/$renderId'
+import { Route as ApiRendersPreflightRouteImport } from './routes/api/renders/preflight'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +27,98 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
   path: '/api/health',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiReadyRoute = ApiReadyRouteImport.update({
+  id: '/api/ready',
+  path: '/api/ready',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiRendersIndexRoute = ApiRendersIndexRouteImport.update({
+  id: '/api/renders/',
+  path: '/api/renders/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiRendersRenderIdRoute = ApiRendersRenderIdRouteImport.update({
+  id: '/api/renders/$renderId',
+  path: '/api/renders/$renderId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiRendersPreflightRoute = ApiRendersPreflightRouteImport.update({
+  id: '/api/renders/preflight',
+  path: '/api/renders/preflight',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/api/health': typeof ApiHealthRoute
+  '/api/ready': typeof ApiReadyRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/renders/$renderId': typeof ApiRendersRenderIdRoute
+  '/api/renders/preflight': typeof ApiRendersPreflightRoute
+  '/api/renders/': typeof ApiRendersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/api/health': typeof ApiHealthRoute
+  '/api/ready': typeof ApiReadyRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/renders/$renderId': typeof ApiRendersRenderIdRoute
+  '/api/renders/preflight': typeof ApiRendersPreflightRoute
+  '/api/renders': typeof ApiRendersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/api/health': typeof ApiHealthRoute
+  '/api/ready': typeof ApiReadyRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/renders/$renderId': typeof ApiRendersRenderIdRoute
+  '/api/renders/preflight': typeof ApiRendersPreflightRoute
+  '/api/renders/': typeof ApiRendersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/health'
+  fullPaths:
+    | '/'
+    | '/api/health'
+    | '/api/ready'
+    | '/api/auth/$'
+    | '/api/renders/$renderId'
+    | '/api/renders/preflight'
+    | '/api/renders/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/health'
-  id: '__root__' | '/' | '/api/health'
+  to:
+    | '/'
+    | '/api/health'
+    | '/api/ready'
+    | '/api/auth/$'
+    | '/api/renders/$renderId'
+    | '/api/renders/preflight'
+    | '/api/renders'
+  id:
+    | '__root__'
+    | '/'
+    | '/api/health'
+    | '/api/ready'
+    | '/api/auth/$'
+    | '/api/renders/$renderId'
+    | '/api/renders/preflight'
+    | '/api/renders/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ApiHealthRoute: typeof ApiHealthRoute
+  ApiReadyRoute: typeof ApiReadyRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  ApiRendersRenderIdRoute: typeof ApiRendersRenderIdRoute
+  ApiRendersPreflightRoute: typeof ApiRendersPreflightRoute
+  ApiRendersIndexRoute: typeof ApiRendersIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +137,52 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiHealthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/ready': {
+      id: '/api/ready'
+      path: '/api/ready'
+      fullPath: '/api/ready'
+      preLoaderRoute: typeof ApiReadyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/renders/': {
+      id: '/api/renders/'
+      path: '/api/renders'
+      fullPath: '/api/renders/'
+      preLoaderRoute: typeof ApiRendersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/renders/$renderId': {
+      id: '/api/renders/$renderId'
+      path: '/api/renders/$renderId'
+      fullPath: '/api/renders/$renderId'
+      preLoaderRoute: typeof ApiRendersRenderIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/renders/preflight': {
+      id: '/api/renders/preflight'
+      path: '/api/renders/preflight'
+      fullPath: '/api/renders/preflight'
+      preLoaderRoute: typeof ApiRendersPreflightRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ApiHealthRoute: ApiHealthRoute,
+  ApiReadyRoute: ApiReadyRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
+  ApiRendersRenderIdRoute: ApiRendersRenderIdRoute,
+  ApiRendersPreflightRoute: ApiRendersPreflightRoute,
+  ApiRendersIndexRoute: ApiRendersIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
