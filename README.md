@@ -1,21 +1,16 @@
 # Bisel
 
-Bisel is an open-source, hosted service for 3D rendering. An artist submits a scene revision, checks a few representative frames, and follows the full render through to downloadable outputs. Bisel handles the handoff to a render provider so the artist can work at the level of shots and frames.
-
-This repository contains the initial product brief and a development scaffold. Bisel is intended to be operated as a hosted service. The local workspace is for development.
+Bisel is an open-source, hosted cloud renderer for independent artists and small studios. Submit a scene, see how the render is going and what it costs, then download the frames. Bisel handles the handoff to the render provider.
 
 ## Initial product brief
 
-The first audience is independent artists and small studios that render sequences and revise them often. The working analogy is Vercel for 3D rendering: each submitted revision has a record of what ran, what it cost, and what it produced.
+Use one Maya and Arnold shot from _Loser_ to test the basic workflow:
 
-The first workflow to explore is a shot from _Loser_ in Maya and Arnold:
+1. Submit a scene with its assets and frame range. Show missing dependencies and incompatible settings clearly.
+2. Run the render. Show frame progress, actionable errors, and a cost estimate or spend as the provider makes it available.
+3. Download the finished frames. A small preview render can use the same flow with a shorter frame range.
 
-1. Submit a scene revision with its render settings and dependencies. Surface actionable preflight issues such as missing textures, references, or plugins.
-2. Render a few representative frames. Review the output and use measured runtimes to estimate the full sequence cost and the uncertainty around it.
-3. Submit the full sequence and follow frame progress, failures, retries, and spend.
-4. Retrieve the EXRs and AOVs with enough context to trace them back to the revision and render settings.
-
-A first prototype is useful when an artist can get from a real scene to reviewable frames, understand a failed frame, and see an estimate beside the eventual cost. Incremental uploads and a handoff to tools such as After Effects are follow-on questions. The first shot is a way to test the workflow. Supported software, submission surface, preview size, provider, pricing model, and retention can evolve as we learn.
+The first useful release is one an artist can use to get finished frames without learning a render farm's infrastructure. Each render keeps its own settings, status, and outputs. If repeat submissions get hard to find, group renders under a named shot and show its previous versions. A shot is optional. Asset management, review and approval, and compositing integrations are outside the product brief.
 
 AWS Deadline Cloud is the first integration to test. GridMarkets is the first partner to evaluate for a single Bisel invoice. The [provider and pricing research](docs/provider-research.md) covers public rates, commercial questions, and how to measure cost per delivered frame on the same scene.
 
